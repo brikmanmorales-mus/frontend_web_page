@@ -1,0 +1,26 @@
+.programs-cta {
+  padding: var(--spacing-lg) 0;
+  background-color: #000000;
+}
+
+.programs-cta__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .programs-cta {
+    padding: var(--spacing-lg) 0 120px;
+  }
+  
+  .programs-cta__container {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem;
+  }
+}
