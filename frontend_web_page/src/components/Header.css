@@ -1,63 +1,79 @@
+/* =========================
+   HEADER BASE (TRANSPARENTE)
+========================= */
+
 .header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(10px);
+  background: transparent;
 }
+
+/* =========================
+   CONTAINER
+========================= */
 
 .header__container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 1rem 2rem;
+  padding: 0.75rem 1.25rem; /* margen cómodo mobile */
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: relative;
 }
 
+/* Desktop: NO tan a la izquierda */
+@media (min-width: 1024px) {
+  .header__container {
+    padding: 1rem 2.5rem;
+  }
+}
+
+/* =========================
+   LOGO
+========================= */
+
 .header__logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
 }
 
-.header__logo-text {
-  font-size: 1.25rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.1em;
-  color: var(--color-secondary);
-  text-transform: uppercase;
+/* Imagen del logo */
+.header__logo-image {
+  height: 22px; /* Mobile */
+  width: auto;
+  display: block;
+
+  filter: 
+    brightness(1.15)
+    contrast(1.1)
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
 }
 
-.header__logo-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-secondary);
+/* Desktop */
+@media (min-width: 1024px) {
+  .header__logo-image {
+    height: 32px;
+  }
 }
+
+/* =========================
+   RIGHT SIDE
+========================= */
 
 .header__right {
   display: flex;
   align-items: center;
-  gap: 1rem;
 }
 
-.header__icon {
-  width: 24px;
-  height: 24px;
-  color: var(--color-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+/* =========================
+   HAMBURGER
+========================= */
 
+/* ❌ OCULTO POR DEFECTO (PC) */
 .header__hamburger {
   display: none;
   flex-direction: column;
@@ -75,8 +91,9 @@
   width: 24px;
   height: 2px;
   background-color: var(--color-secondary);
-  transition: var(--transition-normal);
   display: block;
+  transition: var(--transition-normal);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .header__hamburger--open span:nth-child(1) {
@@ -91,23 +108,31 @@
   transform: rotate(-45deg) translate(6px, -6px);
 }
 
+/* =========================
+   NAV (DESKTOP)
+========================= */
+
 .header__nav {
   display: flex;
   gap: 1rem;
   align-items: center;
 }
 
+/* =========================
+   CTA (OPCIONAL)
+========================= */
+
 .header__cta {
   padding: 0.75rem 1.5rem;
   font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   background-color: transparent;
   color: var(--color-secondary);
   border: 1px solid var(--color-secondary);
   border-radius: 4px;
   transition: var(--transition-normal);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .header__cta:hover {
@@ -115,15 +140,17 @@
   color: var(--color-primary);
 }
 
+/* =========================
+   MOBILE
+========================= */
+
 @media (max-width: 768px) {
-  .header__container {
-    padding: 1rem;
-  }
-  
+
+  /* ✅ Hamburguesa SOLO en móvil */
   .header__hamburger {
     display: flex;
   }
-  
+
   .header__nav {
     position: absolute;
     top: 100%;
@@ -138,21 +165,10 @@
     visibility: hidden;
     transition: var(--transition-normal);
   }
-  
+
   .header__nav--open {
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
   }
-  
-  .header__cta {
-    width: 100%;
-    text-align: center;
-    padding: 1rem;
-  }
-  
-  .header__icon {
-    display: none;
-  }
 }
-

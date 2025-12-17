@@ -10,7 +10,7 @@ const HeroSection = () => {
 
   return (
     <section className="hero">
-      {/* Fondo del hero */}
+      {/* Fondo real, sin overlays */}
       <div className="hero__background">
         <div
           className="hero__background-image"
@@ -21,24 +21,32 @@ const HeroSection = () => {
         />
       </div>
 
-      {/* Código de barras decorativo */}
-      <div className="hero__barcode" />
-
+      {/* Contenido */}
       <div className="hero__container">
-        <div className="hero__content">
-          <h1 className="hero__title">NACÍ PARA ESTO</h1>
+        <div className="hero__content hero__content--transparent">
+
+          {/* Barcode / Logo placeholder */}
+          <div className="hero__barcode" />
+
+          {/* Título */}
+          <h1 className="hero__title hero__title--design">
+            NACÍ PARA ESTO
+          </h1>
+
+          {/* Scroll */}
           <button
-            className="hero__scroll-button"
+            className="hero__scroll-button hero__scroll-button--design"
             onClick={handleScrollDown}
             aria-label="Desliza para explorar"
           >
-            Desliza para explorar
+            <span>Desliza para explorar</span>
             <span className="hero__scroll-arrow">↓</span>
           </button>
+
         </div>
       </div>
 
-      {/* Footer CTA fijo en móvil */}
+      {/* Footer CTA móvil */}
       <div className="hero__footer-cta">
         <button className="hero__footer-btn hero__footer-btn--primary">
           ASESORÍA PERSONALIZADA
