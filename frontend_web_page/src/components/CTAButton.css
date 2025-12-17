@@ -1,0 +1,40 @@
+.cta-button {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+  transition: var(--transition-normal);
+  cursor: pointer;
+  border: none;
+}
+
+.cta-button--primary {
+  background-color: #9333ea;
+  color: var(--color-secondary);
+}
+
+.cta-button--primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.cta-button--secondary {
+  background-color: #000000;
+  color: var(--color-secondary);
+}
+
+.cta-button--secondary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .cta-button {
+    padding: 1.25rem;
+    font-size: 0.875rem;
+    width: 100%;
+  }
+}
+
