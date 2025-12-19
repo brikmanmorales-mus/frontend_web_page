@@ -24,49 +24,28 @@
 .hero__container {
   position: relative;
   z-index: 2;
-  max-width: 1280px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
-/* Contenido centrado como diseño */
 .hero__content--transparent {
   min-height: calc(100vh - 80px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end; /* 👈 CLAVE */
   text-align: center;
+  padding-bottom: 3.5rem; /* 👈 AJUSTA QUÉ TAN ABAJO */
 }
 
-/* Barcode placeholder */
+/* Barcode */
 .hero__barcode {
-  width: 290px;
-  height: 42px;
+  width: 1300px;
+  height: 400px;
   margin-bottom: 1.8rem;
-  background: repeating-linear-gradient(
-    90deg,
-    #ffffff 0px,
-    #ffffff 2px,
-    #000000 2px,
-    #000000 4px,
-    #9333ea 4px,
-    #9333ea 6px,
-    #000000 6px,
-    #000000 8px,
-    #eab308 8px,
-    #eab308 10px
-  );
+  object-fit: contain;
   opacity: 0.9;
-}
-
-/* Título estilo diseño */
-.hero__title--design {
-  font-size: clamp(2.8rem, 7vw, 4.8rem);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: 2.5rem;
 }
 
 /* Scroll */
@@ -75,8 +54,8 @@
   border: none;
   color: var(--color-secondary);
   cursor: pointer;
-  font-size: 0.85rem;
-  margin-top: 4rem; /* ⬅ aumenta este valor */
+  font-size: 1.2rem;
+  margin-top: 20rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   display: flex;
@@ -87,11 +66,14 @@
 }
 
 .hero__scroll-arrow {
-  font-size: 1.2rem;
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-bold);
   animation: bounce 2s infinite;
+  transform: rotate(90deg);
+  line-height: 1;
 }
 
-/* Footer CTA móvil */
+/* Footer CTA (base) */
 .hero__footer-cta {
   position: fixed;
   bottom: 0;
@@ -103,53 +85,69 @@
 
 .hero__footer-btn {
   flex: 1;
-  padding: 1.25rem;
-  font-size: 0.875rem;
+  padding: 1.25rem 0.75rem;
+  font-size: 0.75rem;
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
+  letter-spacing: 0.05em;
   border: none;
   cursor: pointer;
 }
 
+/* ASESORÍA */
 .hero__footer-btn--primary {
-  background-color: #9333ea;
-  color: #fff;
+  background-color: #6d2194;
+  color: #ffffff;
 }
 
+/* ESCOGE TU PROGRAMA */
 .hero__footer-btn--secondary {
-  background-color: #000;
-  color: #fff;
+  background-color: rgb(230, 186, 76);
+  color: #000000;
 }
 
-/* Animaciones */
+/* Animación */
 @keyframes bounce {
   0%, 100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(90deg);
   }
   50% {
-    transform: translateY(8px);
+    transform: translateY(8px) rotate(90deg);
   }
 }
 
-/* Mobile */
+/* =========================
+   MOBILE
+========================= */
 @media (max-width: 768px) {
   .hero__content--transparent {
     min-height: calc(100vh - 140px);
   }
 
-.hero__barcode {
-  width: 160px;
-  height: 24px;
-  margin-bottom: 1.2rem;
-  opacity: 0.9;
-}
+  .hero__barcode {
+    width: 350px;
+    height: 200px;
+    margin-top: 8rem;
+    margin-bottom: 1.2rem;
+  }
 
+  .hero__scroll-button--design {
+    margin-top: 20rem;
+   
+  }
+
+  .hero__scroll-arrow {
+    font-size: 2rem;
+  }
 
   .hero__footer-cta {
     display: flex;
   }
 }
 
+/* =========================
+   DESKTOP
+========================= */
 @media (min-width: 769px) {
   .hero__footer-cta {
     display: none;

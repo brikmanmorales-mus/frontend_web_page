@@ -2,7 +2,7 @@ import './CTAButton.css';
 
 interface CTAButtonProps {
   text?: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'tertiary';
 }
 
 const CTAButton = ({ 

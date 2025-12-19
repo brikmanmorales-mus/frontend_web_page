@@ -1,3 +1,7 @@
+/* =========================
+   BASE
+========================= */
+
 .locations {
   padding: var(--spacing-xl) 0;
   background-color: #000000;
@@ -19,6 +23,10 @@
   color: var(--color-secondary);
 }
 
+/* =========================
+   GRID
+========================= */
+
 .locations__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -26,34 +34,32 @@
   margin-top: var(--spacing-lg);
 }
 
+/* =========================
+   CARD
+========================= */
+
 .locations__card {
-  background-color: var(--color-secondary);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: var(--transition-normal);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: var(--transition-normal);
 }
 
 .locations__card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
+
+/* =========================
+   IMAGE
+========================= */
 
 .locations__card-image {
   width: 100%;
   height: 200px;
   overflow: hidden;
-  position: relative;
-}
-
-.locations__card-image-placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #e5e5e5 0%, #d4d4d4 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 16px;
 }
 
 .locations__card-image img {
@@ -62,61 +68,71 @@
   object-fit: cover;
 }
 
+/* =========================
+   TEXT / LINE
+========================= */
+
 .locations__card-content {
-  padding: 1.5rem;
-  text-align: center;
+  padding: 0.75rem 0 0;
+  text-align: left;
+  position: relative; /* 🔑 necesario para desktop */
 }
 
 .locations__card-title {
-  font-size: 1.25rem;
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-primary);
-  margin-bottom: 0.75rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
 }
 
 .locations__card-line {
-  width: 80%;
-  height: 1px;
-  background-color: var(--color-primary);
-  margin: 0 auto;
+  width: 48px;
+  height: 2px;
+  background-color: #ffffff;
+  margin-top: 6px;
 }
 
+/* =========================
+   CTA
+========================= */
+
 .locations__cta {
-  display: flex;
+  display: none;
   gap: 1rem;
   justify-content: center;
   margin-top: var(--spacing-lg);
   flex-wrap: wrap;
 }
 
+/* =========================
+   MOBILE
+========================= */
+
 @media (max-width: 768px) {
   .locations {
     padding: var(--spacing-lg) 0 120px;
   }
-  
+
   .locations__container {
     padding: 0 1rem;
   }
-  
+
   .locations__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
-  
+
   .locations__card-image {
     height: 150px;
   }
-  
-  .locations__card-content {
-    padding: 1rem;
-  }
-  
+
   .locations__card-title {
-    font-size: 1rem;
+    font-size: 0.8rem;
   }
-  
+
   .locations__cta {
     flex-direction: column;
     align-items: center;
@@ -129,3 +145,30 @@
   }
 }
 
+/* =========================
+   DESKTOP (NOMBRE SOBRE LÍNEA)
+========================= */
+
+@media (min-width: 768px) {
+  .locations__cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: var(--spacing-lg);
+    flex-wrap: wrap;
+  }
+
+
+
+  .locations__card-title {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    padding-right: 12px;
+    background-color: #000000;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.12em;
+  }
+}

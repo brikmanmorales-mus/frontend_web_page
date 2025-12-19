@@ -3,37 +3,41 @@ import CTAButton from '../components/CTAButton';
 
 const HallOfFameSection = () => {
   const artists = [
-    { name: 'KHOMHA', image: '/images/hall-of-fame/khomha.jpg' },
-    { name: 'ORTZI', image: '/images/hall-of-fame/ortzi.jpg' },
-    { name: 'MOSKA', image: '/images/hall-of-fame/moska.jpg' },
-    { name: 'MBO', image: '/images/hall-of-fame/mbo.jpg' }
+    { image: '/images/hall-of-fame/Carlosvives.jpg' },
+    { image: '/images/hall-of-fame/Ortzy.jpg' },
+    { image: '/images/hall-of-fame/moska.jfif' },
+    { image: '/images/hall-of-fame/marianabo.jpg' },
+    { image: '/images/hall-of-fame/catoanaya.jpg' },
+    { image: '/images/hall-of-fame/khomha.jpg' },
   ];
 
   return (
-    <section className="hall-of-fame" id="hall-of-fame">
-      <div className="hall-of-fame__container">
-        <h2 className="hall-of-fame__title">SALÓN DE LA FAMA</h2>
-        <div className="hall-of-fame__list">
+    <section className="hall">
+      <div className="hall__container">
+
+        <h2 className="hall__title">SALÓN DE LA FAMA</h2>
+
+        {/* GRID */}
+        <div className="hall__grid">
           {artists.map((artist, index) => (
-            <div key={index} className="hall-of-fame__item">
-              <h3 className="hall-of-fame__artist-name">{artist.name}</h3>
-              <div className="hall-of-fame__artist-image">
-                {/* Imagen del artista - se agregará aquí */}
-                <div className="hall-of-fame__artist-image-placeholder">
-                  {/* Placeholder hasta que se agregue la imagen */}
-                </div>
-              </div>
+            <div key={index} className="hall__card">
+              <img src={artist.image} alt="Artista DNA Music" />
             </div>
           ))}
         </div>
-        <div className="hall-of-fame__cta">
+
+        {/* VER MÁS */}
+        <button className="hall__more">» VER MÁS</button>
+
+        {/* CTA */}
+        <div className="hall__cta">
           <CTAButton />
           <CTAButton text="ESCOGE TU PROGRAMA" variant="secondary" />
         </div>
+
       </div>
     </section>
   );
 };
 
 export default HallOfFameSection;
-

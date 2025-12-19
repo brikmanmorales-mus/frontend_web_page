@@ -1,6 +1,10 @@
 .certifications {
-  padding: var(--spacing-xl) 0;
-  background-color: #000000;
+  min-height: 100vh;
+  padding: 120px 0 140px;
+  background: radial-gradient(circle at top, #111 0%, #000 70%);
+  color: #fff;
+  display: flex;
+  align-items: center;
 }
 
 .certifications__container {
@@ -9,88 +13,126 @@
   padding: 0 2rem;
 }
 
+/* =========================
+   TÍTULO
+========================= */
 .certifications__title {
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 900;
   text-align: center;
-  margin-bottom: var(--spacing-lg);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-secondary);
+  letter-spacing: 0.3em;
+  margin-bottom: 72px;
+  color: #fff;
 }
 
+/* =========================
+   CONTENIDO
+========================= */
 .certifications__content {
   display: flex;
   justify-content: center;
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: 72px;
 }
 
+/* =========================
+   CARD CERTIFICACIÓN
+========================= */
 .certifications__badge {
-  background-color: var(--color-secondary);
-  padding: 3rem;
-  border-radius: 16px;
-  max-width: 600px;
+  position: relative;
+  max-width: 560px;
+  padding: 72px 56px 64px;
   text-align: center;
-  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.01)
+  );
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
 }
 
+/* =========================
+   ICONO SUPERIOR
+========================= */
 .certifications__badge-icon {
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-  display: flex;
-  justify-content: center;
-}
-
-.certifications__badge-logo {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #000;
+  border: 2px solid #d6b35e;
+  color: #d6b35e;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
 }
 
-.certifications__badge-logo-text {
-  font-size: 2rem;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
+/* =========================
+   LOGO ABLETON
+========================= */
+.certifications__badge-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 42px 0 32px;
 }
 
-.certifications__badge-logo-name {
-  font-size: 2rem;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
+.certifications__badge-logo-image {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
+/* =========================
+   TÍTULO
+========================= */
 .certifications__badge-title {
-  font-size: 2.5rem;
-  font-weight: var(--font-weight-bold);
-  margin-bottom: 1rem;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin-bottom: 20px;
   text-transform: uppercase;
-  color: var(--color-primary);
 }
 
+/* =========================
+   DIVISOR
+========================= */
 .certifications__badge-divider {
-  width: 80%;
+  width: 70%;
   height: 1px;
-  background-color: var(--color-primary);
-  margin: 0 auto 1rem;
+  margin: 0 auto 20px;
+  background: rgba(255,255,255,0.4);
 }
 
+/* =========================
+   SUBTÍTULO
+========================= */
 .certifications__badge-subtitle {
-  font-size: 1rem;
-  font-weight: var(--font-weight-medium);
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  margin-bottom: 24px;
+  opacity: 0.85;
 }
 
+/* =========================
+   DESCRIPCIÓN
+========================= */
 .certifications__badge-description {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--color-primary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.85;
 }
 
+/* =========================
+   CTA
+========================= */
 .certifications__cta {
   display: flex;
   gap: 1rem;
@@ -98,35 +140,34 @@
   flex-wrap: wrap;
 }
 
+/* =========================
+   MOBILE
+========================= */
 @media (max-width: 768px) {
-  .certifications {
-    padding: var(--spacing-lg) 0 120px;
+  .certifications__cta {
+    display: none;
   }
-  
+}
+
+
   .certifications__container {
     padding: 0 1rem;
   }
-  
+
   .certifications__badge {
-    padding: 2rem;
+    padding: 64px 32px 56px;
   }
-  
+
   .certifications__badge-title {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
-  
-  .certifications__badge-logo-text,
-  .certifications__badge-logo-name {
-    font-size: 1.5rem;
+
+  .certifications__badge-logo-image {
+    max-width: 240px;
   }
-  
-  .certifications__badge-subtitle {
-    font-size: 0.875rem;
-  }
-  
+
   .certifications__cta {
     flex-direction: column;
     align-items: center;
   }
-}
 

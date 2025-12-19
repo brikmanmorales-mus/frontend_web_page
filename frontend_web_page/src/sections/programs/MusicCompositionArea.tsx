@@ -2,27 +2,29 @@ import './MusicCompositionArea.css';
 
 const MusicCompositionArea = () => {
   return (
-    <section className="music-composition-area">
-      {/* Fondo con imagen de artista y luces rojas/rosas */}
-      <div className="music-composition-area__background">
-  <div
-    className="music-composition-area__background-image"
-    style={{
-      backgroundImage:
-        'url(/images/hero/pexels-fernanda-araujo-333884374-13919082.jpg)',
-    }}
-  />
-</div>
+    <section className="music-area composition-area">
+      <div
+        className="music-area__background-image"
+        style={{
+          backgroundImage: "url('/images/hero/guitarra.jpg')",
+        }}
+      />
 
-      
-      <div className="music-composition-area__container">
-        <h2 className="music-composition-area__title">NUESTROS PROGRAMAS</h2>
-        <h3 className="music-composition-area__subtitle">ÁREA DE MÚSICA Y COMPOSICIÓN</h3>
-        
-        <div className="music-composition-area__programs-card">
-          <button className="music-composition-area__program">VOZ Y ESCENA</button>
-          <button className="music-composition-area__program">MÚSICA Y COMPOSICIÓN</button>
-          <button className="music-composition-area__program">TÉCNICO EN MÚSICA Y COMPOSICIÓN</button>
+      <div className="music-area__container">
+        <h2 className="music-area__title">NUESTROS PROGRAMAS</h2>
+
+        <div className="music-area__main-block">
+          <h3 className="music-area__subtitle">ÁREA DE MÚSICA Y COMPOSICIÓN</h3>
+
+          <div className="music-area__tree-container">
+            <div className="music-area__vertical-line" />
+
+            <div className="music-area__program-list">
+              <button className="music-area__program">VOZ Y ESCENA </button>
+              <button className="music-area__program">MÚSICA Y COMPOSICIÓN</button>
+              <button className="music-area__program">TÉCNICO EN MÚSICA Y COMPOSICIÓN</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -30,4 +32,3 @@ const MusicCompositionArea = () => {
 };
 
 export default MusicCompositionArea;
-

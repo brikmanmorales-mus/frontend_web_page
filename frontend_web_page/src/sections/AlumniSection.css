@@ -4,65 +4,79 @@
 }
 
 .alumni__container {
-  max-width: 1280px;
+  max-width: 720px; /* 👈 más estrecho como el diseño */
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
+  text-align: center;
 }
 
+/* TÍTULO */
 .alumni__title {
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
   font-weight: var(--font-weight-bold);
-  text-align: center;
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: 40px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
   color: var(--color-primary);
 }
 
+/* VIDEO */
 .alumni__video-container {
   display: flex;
   justify-content: center;
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: 48px;
 }
 
 .alumni__video {
   width: 100%;
-  max-width: 800px;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  max-width: 960px; /* desktop */
+  aspect-ratio: 9 / 16; /* formato vertical como el diseño */
+  border-radius: 20px;
   overflow: hidden;
   position: relative;
-  cursor: pointer;
 }
 
+
+/* Placeholder / imagen */
 .alumni__video-placeholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(147, 51, 234, 0.3) 0%, rgba(0, 0, 0, 0.8) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.9)
+  );
+  
 }
-
-.alumni__video img,
-.alumni__video video {
+.alumni__video-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+
+/* PLAY */
 .alumni__play-button {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: var(--transition-normal);
 }
 
-.alumni__play-button:hover {
-  transform: translate(-50%, -50%) scale(1.1);
+.alumni__play-button svg {
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
+.alumni__play-button:hover svg {
+  transform: scale(1.08);
+  opacity: 0.9;
+}
+
+/* CTA (desktop) */
 .alumni__cta {
   display: flex;
   gap: 1rem;
@@ -70,22 +84,20 @@
   flex-wrap: wrap;
 }
 
+/* =========================
+   MOBILE
+========================= */
 @media (max-width: 768px) {
   .alumni {
-    padding: var(--spacing-lg) 0 120px;
+    padding: var(--spacing-lg) 0 140px;
   }
-  
+
   .alumni__container {
     padding: 0 1rem;
   }
-  
-  .alumni__video {
-    border-radius: 12px;
-  }
-  
+
+  /* 👇 CTA se oculta porque ya tienes mobile-cta fijo */
   .alumni__cta {
-    flex-direction: column;
-    align-items: center;
+    display: none;
   }
 }
-

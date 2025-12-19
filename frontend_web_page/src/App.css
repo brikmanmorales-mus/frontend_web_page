@@ -1,8 +1,40 @@
-#root {
-  width: 100%;
-  min-height: 100vh;
+.mobile-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: none;
+  z-index: 1000;
 }
 
-main {
-  width: 100%;
+.mobile-cta__btn {
+  flex: 1;
+  padding: 1.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-cta__btn--primary {
+  background-color: #6d2194;
+  color: #fff;
+}
+
+.mobile-cta__btn--secondary {
+  background-color: rgb(230, 186, 76);
+  color: #000;
+}
+
+
+  main {
+    padding-bottom: 80px;
+  }
+
+/* DESKTOP */
+@media (min-width: 769px) {
+  .mobile-cta {
+    display: none;
+  }
 }

@@ -15,7 +15,7 @@ const Header = () => {
           {/*cambiar logo*/}
           <div className="header__logo">
             <img
-              src="/images/hero/logodna.png"
+              src="/images/branding/LogoTransparente.png"
               alt="DNA Music"
               className="header__logo-image"
             />

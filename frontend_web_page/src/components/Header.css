@@ -28,7 +28,7 @@
 /* Desktop: NO tan a la izquierda */
 @media (min-width: 1024px) {
   .header__container {
-    padding: 1rem 2.5rem;
+    padding: 1rem 1.5rem;
   }
 }
 
@@ -43,8 +43,9 @@
 
 /* Imagen del logo */
 .header__logo-image {
-  height: 22px; /* Mobile */
+  height: 95px; /* Mobile */
   width: auto;
+  left: 35;
   display: block;
 
   filter: 
@@ -56,7 +57,8 @@
 /* Desktop */
 @media (min-width: 1024px) {
   .header__logo-image {
-    height: 32px;
+    height: 170px;
+    padding: 1rem 2.5rem;
   }
 }
 

@@ -116,12 +116,12 @@
   transform: translateY(-2px);
 }
 
-/* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .music-business-area {
-    min-height: 100vh;
-    padding: 70px 0 120px;
+  .music-business-area__program {
+    display: none;
   }
+
+
 
   .music-business-area__container {
     padding: 0 1rem;

@@ -10,6 +10,7 @@
   border: none;
 }
 
+/* ===== Variantes ===== */
 .cta-button--primary {
   background-color: #9333ea;
   color: var(--color-secondary);
@@ -21,8 +22,8 @@
 }
 
 .cta-button--secondary {
-  background-color: #000000;
-  color: var(--color-secondary);
+  background-color: rgb(0, 150, 58);
+  color: rgb(255, 255, 255);
 }
 
 .cta-button--secondary:hover {
@@ -30,11 +31,22 @@
   transform: translateY(-2px);
 }
 
-@media (max-width: 768px) {
+/* =========================
+   MOBILE → OCULTO
+========================= */
+/* @media (max-width: 768px) {
   .cta-button {
-    padding: 1.25rem;
-    font-size: 0.875rem;
-    width: 100%;
+    display: none;
+  }
+} */
+
+/* =========================
+   DESKTOP → VISIBLE
+========================= */
+@media (min-width: 769px) {
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
-

@@ -1,7 +1,6 @@
 @import './styles/variables.css';
 @import './styles/reset.css';
 
-/* Estilos globales adicionales */
 body {
   min-width: 320px;
 }
@@ -11,6 +10,13 @@ body {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+/* =========================
+   SECTION DIVIDER (GLOBAL)
+========================= */
+.section-divider {
+  border-top: 8px solid rgba(0, 0, 0, 0.08);
 }
 
 @media (max-width: 768px) {

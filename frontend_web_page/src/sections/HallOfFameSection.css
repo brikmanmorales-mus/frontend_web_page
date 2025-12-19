@@ -1,110 +1,112 @@
-.hall-of-fame {
-  padding: var(--spacing-xl) 0;
-  background-color: #000000;
+.hall {
+  background: #000;
+  padding: 120px 0;
 }
 
-.hall-of-fame__container {
+.hall__container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
 }
 
-.hall-of-fame__title {
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: var(--font-weight-bold);
+/* =====================
+   TITLE
+===================== */
+.hall__title {
   text-align: center;
-  margin-bottom: var(--spacing-lg);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+  margin-bottom: 3rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-secondary);
 }
 
-.hall-of-fame__list {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  margin-bottom: var(--spacing-lg);
+/* =====================
+   GRID
+===================== */
+.hall__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
 }
 
-.hall-of-fame__item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 2rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.hall-of-fame__item:last-child {
-  border-bottom: none;
-}
-
-.hall-of-fame__artist-name {
-  font-size: clamp(2rem, 4vw, 4rem);
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-secondary);
-  flex: 1;
-}
-
-.hall-of-fame__artist-image {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
+/* =====================
+   CARD
+===================== */
+.hall__card {
+  position: relative;
+  border-radius: 18px;
   overflow: hidden;
-  flex-shrink: 0;
+  aspect-ratio: 3 / 4;
+  background: #111;
 }
 
-.hall-of-fame__artist-image-placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #333 0%, #000 100%);
-  filter: grayscale(100%);
-}
-
-.hall-of-fame__artist-image img {
+.hall__card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   filter: grayscale(100%);
+  transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-.hall-of-fame__cta {
+.hall__card:hover img {
+  transform: scale(1.05);
+  filter: grayscale(0%);
+}
+/* =====================
+   MOBILE & TOUCH DEVICES
+===================== */
+@media (hover: none) {
+  .hall__card img {
+    filter: grayscale(0%);
+  }
+}
+
+/* =====================
+   VER MÁS
+===================== */
+.hall__more {
+  margin: 3rem auto 3.5rem;
+  display: block;
+  background: none;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.hall__more:hover {
+  opacity: 1;
+}
+
+/* =====================
+   CTA
+===================== */
+.hall__cta {
   display: flex;
-  gap: 1rem;
   justify-content: center;
-  flex-wrap: wrap;
+  gap: 0;
 }
 
+/* =====================
+   MOBILE
+===================== */
 @media (max-width: 768px) {
-  .hall-of-fame {
-    padding: var(--spacing-lg) 0 120px;
+  .hall {
+    padding: 100px 0 140px;
   }
-  
-  .hall-of-fame__container {
-    padding: 0 1rem;
-  }
-  
-  .hall-of-fame__item {
-    flex-direction: column;
-    text-align: center;
+
+  .hall__grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
-  
-  .hall-of-fame__artist-name {
-    order: 2;
-  }
-  
-  .hall-of-fame__artist-image {
-    order: 1;
-    width: 150px;
-    height: 150px;
-  }
-  
-  .hall-of-fame__cta {
-    flex-direction: column;
-    align-items: center;
+
+  .hall__cta {
+    flex-direction: row;
   }
 }
-
